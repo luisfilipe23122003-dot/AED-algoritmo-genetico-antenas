@@ -5,16 +5,17 @@ function ag_antenas()
 clear; clc; close all;
 
 %% ===================== PARAMETROS CONFIGURAVEIS =====================
-cfg.areaRegiao = 200;               % km^2
-cfg.L          = sqrt(cfg.areaRegiao); % lado do quadrado (~14,14 km)
-% Se o professor disser que o lado e 200 km, troque a linha acima por: cfg.L = 200;
-cfg.R          = 10;                % raio da antena (km) -> diametro 20 km
+% CENARIO (troque so este numero):
+%   1 = Enunciado literal: regiao de 200 km^2 (lado ~14,14 km), raio 10 km
+%   2 = Regiao de 200 km^2, raio 4 km (problema dificil: exige varias antenas)
+%   3 = Quadrado de 200 km de LADO (40.000 km^2), raio 10 km (5 antenas cobrem ~4%)
+cfg.cenario    = 1;
 cfg.nMax       = 5;                 % maximo de antenas
 cfg.pop        = 60;                % tamanho da populacao
 cfg.ger        = 100;               % numero de geracoes
 cfg.pc         = 0.8;               % taxa de cruzamento
 cfg.pm         = 0.10;              % taxa de mutacao (por antena)
-cfg.sigma      = 0.10 * cfg.L;      % desvio da mutacao gaussiana (km)
+cfg.sigmaRel   = 0.10;              % desvio da mutacao gaussiana (fracao do lado L)
 cfg.elite      = 2;                 % qtd de elitismo
 cfg.torneio    = 3;                 % tamanho do torneio
 cfg.w1         = 1.0;               % peso da cobertura no fitness
@@ -22,6 +23,29 @@ cfg.w2         = 0.10;              % peso da penalidade por antena
 cfg.grid       = 150;               % resolucao da grade (grid x grid pontos)
 cfg.nExec      = 10;                % numero de execucoes independentes
 cfg.estudo     = false;             % true = roda estudo de parametros no final
+
+% Configuracao do cenario escolhido
+switch cfg.cenario
+    case 1
+        cfg.L = sqrt(200); cfg.R = 10;
+    case 2
+        cfg.L = sqrt(200); cfg.R = 4;
+    case 3
+        cfg.L = 200;       cfg.R = 10;
+        cfg.w2 = 0.002;    % penalidade menor: cada antena cobre so ~0,8% da regiao
+        cfg.sigmaRel = 0.05;
+    otherwise
+        error('cfg.cenario deve ser 1, 2 ou 3');
+end
+cfg.areaRegiao = cfg.L^2;           % area total da regiao (km^2)
+cfg.sigma = cfg.sigmaRel * cfg.L;   % desvio da mutacao em km
+
+% Salva toda a saida do Command Window em um arquivo de log (para o relatorio)
+arqLog = sprintf('log_cenario%d.txt', cfg.cenario);
+diary off; if isfile(arqLog), delete(arqLog); end
+diary(arqLog);
+fprintf('CENARIO %d: lado = %.2f km | area = %.1f km2 | raio = %g km | w2 = %g\n\n', ...
+    cfg.cenario, cfg.L, cfg.areaRegiao, cfg.R, cfg.w2);
 
 % Grade de pontos (centros das celulas) usada para calcular a area coberta
 gx = ((1:cfg.grid) - 0.5) * cfg.L / cfg.grid;
@@ -63,6 +87,7 @@ fprintf('Fitness        : %.4f\n', b.fit);
 
 %% ===================== GRAFICOS =====================
 plotarSolucao(b.ind, cfg);
+saveas(gcf, sprintf('cenario%d_solucao.png', cfg.cenario));
 
 figure('Name', 'Evolucao (melhor execucao)', 'Color', 'w');
 subplot(1,2,1);
@@ -74,18 +99,27 @@ subplot(1,2,2);
 plot(b.hist.area, 'g-', 'LineWidth', 2);
 xlabel('Geracao'); ylabel('Area coberta (km^2)'); title('Evolucao da area coberta'); grid on;
 
+saveas(gcf, sprintf('cenario%d_evolucao.png', cfg.cenario));
+
 figure('Name', 'Todas as execucoes', 'Color', 'w');
 hold on;
 for e = 1:cfg.nExec, plot(res(e).hist.fit, 'LineWidth', 1); end
 xlabel('Geracao'); ylabel('Melhor fitness'); title('Convergencia das 10 execucoes'); grid on;
+saveas(gcf, sprintf('cenario%d_convergencia.png', cfg.cenario));
 
 %% ===================== ESTUDO DE PARAMETROS (opcional) =====================
 if cfg.estudo
     estudoParametros(cfg, 'pm',  [0.01 0.05 0.10 0.30]);
     estudoParametros(cfg, 'pop', [20 60 100]);
     estudoParametros(cfg, 'pc',  [0.5 0.8 1.0]);
-    estudoParametros(cfg, 'w2',  [0 0.05 0.10 0.30]);
+    if cfg.cenario == 3
+        estudoParametros(cfg, 'w2', [0 0.001 0.002 0.01]);
+    else
+        estudoParametros(cfg, 'w2', [0 0.05 0.10 0.30]);
+    end
 end
+diary off;
+fprintf('\nLog salvo em %s\n', arqLog);
 end
 
 %% ===================== NUCLEO DO AG =====================
