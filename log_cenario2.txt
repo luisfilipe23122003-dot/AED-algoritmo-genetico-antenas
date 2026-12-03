@@ -1,0 +1,50 @@
+CENARIO 2: lado = 14.14 km | area = 200.0 km2 | raio = 4 km | w2 = 0.1
+
+Exec  1 | fitness = 0.8592 | area = 191.849 km2 | antenas = 5
+Exec  2 | fitness = 0.8587 | area = 191.733 km2 | antenas = 5
+Exec  3 | fitness = 0.8599 | area = 191.982 km2 | antenas = 5
+Exec  4 | fitness = 0.8610 | area = 192.196 km2 | antenas = 5
+Exec  5 | fitness = 0.8611 | area = 192.213 km2 | antenas = 5
+Exec  6 | fitness = 0.8605 | area = 192.107 km2 | antenas = 5
+Exec  7 | fitness = 0.8605 | area = 192.098 km2 | antenas = 5
+Exec  8 | fitness = 0.8621 | area = 192.427 km2 | antenas = 5
+Exec  9 | fitness = 0.8628 | area = 192.560 km2 | antenas = 5
+Exec 10 | fitness = 0.8599 | area = 191.982 km2 | antenas = 5
+
+=== ESTATISTICAS (10 execucoes) ===
+Fitness : media 0.8606 | desvio 0.0013 | min 0.8587 | max 0.8628
+Area    : media 192.115 | desvio 0.250 | min 191.733 | max 192.560 km2
+Antenas : media 5.00 | min 5 | max 5
+
+=== MELHOR SOLUCAO (execucao 9) ===
+Antena 1: x = 3.900 km | y = 7.023 km
+Antena 2: x = 3.636 km | y = 11.765 km
+Antena 3: x = 3.532 km | y = 2.076 km
+Antena 4: x = 10.890 km | y = 10.623 km
+Antena 5: x = 10.714 km | y = 3.436 km
+Antenas usadas : 5
+Area coberta   : 192.560 km2
+Cobertura      : 96.28 %
+Fitness        : 0.8628
+
+--- Estudo: variando "pm" (10 execucoes cada) ---
+pm = 0.01  | fitness 0.8552 +- 0.0019 | area 191.03 +- 0.38 km2 | antenas 5.00
+pm = 0.05  | fitness 0.8611 +- 0.0009 | area 192.23 +- 0.18 km2 | antenas 5.00
+pm = 0.1   | fitness 0.8606 +- 0.0013 | area 192.11 +- 0.25 km2 | antenas 5.00
+pm = 0.3   | fitness 0.8330 +- 0.0066 | area 186.59 +- 1.32 km2 | antenas 5.00
+
+--- Estudo: variando "pop" (10 execucoes cada) ---
+pop = 20    | fitness 0.8552 +- 0.0031 | area 191.04 +- 0.61 km2 | antenas 5.00
+pop = 60    | fitness 0.8606 +- 0.0013 | area 192.11 +- 0.25 km2 | antenas 5.00
+pop = 100   | fitness 0.8610 +- 0.0012 | area 192.19 +- 0.24 km2 | antenas 5.00
+
+--- Estudo: variando "pc" (10 execucoes cada) ---
+pc = 0.5   | fitness 0.8611 +- 0.0009 | area 192.23 +- 0.18 km2 | antenas 5.00
+pc = 0.8   | fitness 0.8606 +- 0.0013 | area 192.11 +- 0.25 km2 | antenas 5.00
+pc = 1     | fitness 0.8590 +- 0.0018 | area 191.79 +- 0.37 km2 | antenas 5.00
+
+--- Estudo: variando "w2" (10 execucoes cada) ---
+w2 = 0     | fitness 0.9604 +- 0.0016 | area 192.07 +- 0.32 km2 | antenas 5.00
+w2 = 0.05  | fitness 0.9092 +- 0.0023 | area 191.85 +- 0.47 km2 | antenas 5.00
+w2 = 0.1   | fitness 0.8606 +- 0.0013 | area 192.11 +- 0.25 km2 | antenas 5.00
+w2 = 0.3   | fitness 0.6698 +- 0.0010 | area 181.96 +- 0.19 km2 | antenas 4.00
