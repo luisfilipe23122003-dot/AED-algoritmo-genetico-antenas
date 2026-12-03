@@ -137,9 +137,8 @@ AED-algoritmo-genetico-antenas/
 
 ## Autores
 
-- [Nome 1]
-- [Nome 2]
-- [Nome 3]
-- [Nome 4]
-
-Disciplina: [nome da disciplina] · Professor(a): [nome]
+- Luís Filipe de moura
+- Maydha
+- Marco
+- Felipe N
+Disciplina: Inteligência Artificial · Professor(a): Victor
